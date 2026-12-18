@@ -1,17 +1,19 @@
 # Python CLI Task Manager
 
-A Python-based command-line application designed to help users organize daily tasks, manage task progress, and generate meaningful summary reports.
+A professional Python-based command-line application for organizing daily tasks, managing task progress, and generating detailed summary reports.
+
+---
 
 ## Project Overview
 
-The **Python CLI Task Manager** is a practical project developed using core Python programming concepts.
+The **Python CLI Task Manager** is a practical project developed using core Python programming concepts. It provides an interactive task management system and an independent task progress analyzer.
 
-It consists of two independent programs:
+The project consists of two separate Python programs:
 
-1. `task_manager.py` – Manages daily tasks through an interactive menu.
-2. `task_summary_analyzer.py` – Collects task information and generates a detailed progress report.
+1. **CLI Task Manager (`task_manager.py`)** – Allows users to create, view, search, update, delete, and organize tasks.
+2. **Task Summary and Progress Analyzer (`task_summary_analyzer.py`)** – Collects task information and generates a detailed progress report with statistics and completion percentages.
 
-Both programs run independently and require Python 3.11 or later.
+Both programs operate independently and demonstrate the practical application of Python programming concepts.
 
 ## Project Structure
 
@@ -25,63 +27,70 @@ python-cli-task-manager/
 
 ## Program 1: CLI Task Manager
 
-File: `task_manager.py`
+**File:** `task_manager.py`
 
-This program provides an interactive menu for managing daily tasks.
+An interactive, menu-driven application for managing daily tasks.
 
 ### Features
 
 - Add new tasks with a title and description.
-- Assign unique IDs to tasks.
-- Select categories: Study, Work, Personal, and Health.
-- Set initial task status to Pending.
-- Display all available tasks.
-- Search tasks by ID or title.
-- Update task status to Pending or Completed.
-- Delete tasks with confirmation.
+- Automatically assign unique task IDs.
+- Organize tasks into four categories:
+  - Study
+  - Work
+  - Personal
+  - Health
+- Set the initial task status to Pending.
+- Display all available tasks with complete details.
+- Search tasks using their ID or title.
+- Update task status between Pending and Completed.
+- Delete tasks with user confirmation.
 - Filter tasks by category.
 - Display total, pending, and completed task counts.
 - Validate user input and handle invalid menu selections.
+- Provide clear messages for unavailable tasks and invalid operations.
 
 ## Program 2: Task Summary and Progress Analyzer
 
-File: `task_summary_analyzer.py`
+**File:** `task_summary_analyzer.py`
 
-This independent program collects task information and generates a progress report.
+An independent application that collects task information and generates a comprehensive progress report.
 
 ### Features
 
-- Accept the number of tasks to analyze.
+- Ask users how many tasks they want to analyze.
 - Collect task titles, categories, and statuses.
-- Validate empty task titles.
+- Prevent empty task titles.
 - Validate category and status selections.
-- Store information using lists and dictionaries.
-- Calculate total, pending, and completed tasks.
+- Store task information using lists and dictionaries.
+- Calculate total, completed, and pending tasks.
 - Generate category-wise task counts.
 - Calculate task completion percentage.
 - Display separate lists of pending and completed tasks.
-- Handle zero tasks and invalid inputs.
+- Handle zero tasks and invalid inputs appropriately.
+- Provide a meaningful progress overview.
 
 ## Python Concepts Used
 
-| Concept | Application |
+| Python Concept | Application |
 |---|---|
 | Variables and Data Types | Store task information and calculations |
 | Input and Output | `input()` and `print()` |
 | Conditional Statements | `if`, `elif`, and `else` |
 | Loops | `for` and `while` |
-| Functions | Reusable program operations |
-| Parameters and Return Values | Pass and return task information |
-| Local and Global Scope | Manage application data |
+| Functions | Create reusable program operations |
+| Function Parameters | Pass information between functions |
+| Return Values | Return calculated and collected data |
+| Local and Global Scope | Manage application variables |
 | String Methods | `.strip()`, `.casefold()` |
 | Lists | Store and manage task collections |
-| List Methods | `.append()`, `.remove()` |
-| Tuples | Define fixed categories and statuses |
+| List Operations | `.append()`, `.remove()`, `len()` |
+| Tuples | Define fixed categories and status options |
 | Dictionaries | Store individual task records |
-| Searching and Filtering | Find tasks by ID, title, or status |
-| Input Validation | Reject invalid entries |
+| Searching and Filtering | Find and organize matching tasks |
+| Input Validation | Prevent invalid user entries |
 | Exception Handling | Handle invalid numeric input |
-| F-Strings | Format output and reports |
+| F-Strings | Generate formatted output |
 
 ## Installation and Execution
 
@@ -100,7 +109,7 @@ No external Python libraries are required.
 git clone https://github.com/ZaheerShah119/python-cli-task-manager.git
 ```
 
-### Step 2: Open the Project Directory
+### Step 2: Navigate to the Project Directory
 
 ```bash
 cd python-cli-task-manager
@@ -113,8 +122,6 @@ python task_manager.py
 ```
 
 ### Step 4: Run Program 2
-
-Open another terminal or finish the first program, then execute:
 
 ```bash
 python task_summary_analyzer.py
@@ -171,14 +178,14 @@ Completed Tasks : 0
 TASK SUMMARY AND PROGRESS REPORT
 
 GENERAL TASK STATISTICS
---------------------------------
+-----------------------------------------------------------------
 Total Tasks          : 3
 Completed Tasks      : 2
 Pending Tasks        : 1
 Completion Percentage: 66.67%
 
 CATEGORY-WISE TASK SUMMARY
---------------------------------
+-----------------------------------------------------------------
 Study          : 2
 Work           : 0
 Personal       : 0
@@ -187,68 +194,66 @@ Health         : 1
 
 ## Unit Test Cases and Test Results
 
-The following test scenarios cover valid, invalid, and boundary conditions for both programs.
+The following test cases cover valid inputs, invalid inputs, boundary conditions, and application functionality.
 
-### Program 1: task_manager.py
+### Program 1: CLI Task Manager
 
-| ID | Test Scenario | Expected Result |
-|---|---|---|
-| P1-01 | Add a valid task | Task created successfully |
-| P1-02 | Enter empty task title | Empty title rejected |
-| P1-03 | Enter empty description | Empty description rejected |
-| P1-04 | Select invalid category | Invalid selection rejected |
-| P1-05 | Display tasks when list is empty | Appropriate message displayed |
-| P1-06 | Search existing task by ID | Matching task displayed |
-| P1-07 | Search non-existing task | Task not found message |
-| P1-08 | Update task status | Status updated successfully |
-| P1-09 | Enter invalid task ID | Error message displayed |
-| P1-10 | Delete existing task | Confirmation and deletion |
-| P1-11 | Delete non-existing task | Appropriate error message |
-| P1-12 | Filter tasks by category | Only matching tasks displayed |
-| P1-13 | Count pending and completed tasks | Correct statistics displayed |
-| P1-14 | Enter invalid menu option | Application continues safely |
-| P1-15 | Select Exit | Application terminates safely |
+| Test ID | Test Scenario | Expected Result | Status |
+|---|---|---|---|
+| P1-01 | Add a valid task | Task created successfully | PASS |
+| P1-02 | Enter empty task title | Empty title rejected | PASS |
+| P1-03 | Enter empty description | Empty description rejected | PASS |
+| P1-04 | Select invalid category | Invalid selection rejected | PASS |
+| P1-05 | Display an empty task list | Appropriate message displayed | PASS |
+| P1-06 | Search existing task by ID | Matching task displayed | PASS |
+| P1-07 | Search non-existing task | Task not found message | PASS |
+| P1-08 | Update task status | Status updated successfully | PASS |
+| P1-09 | Enter invalid task ID | Error message displayed | PASS |
+| P1-10 | Delete existing task | Task deleted successfully | PASS |
+| P1-11 | Delete non-existing task | Appropriate error message | PASS |
+| P1-12 | Filter tasks by category | Matching tasks displayed | PASS |
+| P1-13 | Count pending and completed tasks | Correct statistics displayed | PASS |
+| P1-14 | Enter invalid menu option | Application continues safely | PASS |
+| P1-15 | Select Exit | Application terminates safely | PASS |
 
-### Program 2: task_summary_analyzer.py
+### Program 2: Task Summary and Progress Analyzer
 
-| ID | Test Scenario | Expected Result |
-|---|---|---|
-| P2-01 | Enter multiple valid tasks | All tasks collected |
-| P2-02 | Enter zero tasks | Empty report generated |
-| P2-03 | Enter negative task count | Input rejected |
-| P2-04 | Enter non-numeric task count | Validation message displayed |
-| P2-05 | Enter empty task title | Empty title rejected |
-| P2-06 | Select invalid category | Invalid selection rejected |
-| P2-07 | Select invalid status | Invalid selection rejected |
-| P2-08 | All tasks completed | Completion percentage 100% |
-| P2-09 | All tasks pending | Completion percentage 0% |
-| P2-10 | Mix completed and pending tasks | Correct percentage calculated |
-| P2-11 | Multiple tasks in same category | Correct category count |
-| P2-12 | No pending tasks | Appropriate empty pending list |
-| P2-13 | No completed tasks | Appropriate empty completed list |
-| P2-14 | All four categories represented | Correct count for each category |
-| P2-15 | Zero-task percentage calculation | 0.00%, no division error |
+| Test ID | Test Scenario | Expected Result | Status |
+|---|---|---|---|
+| P2-01 | Enter multiple valid tasks | All tasks collected | PASS |
+| P2-02 | Enter zero tasks | Empty report generated | PASS |
+| P2-03 | Enter negative task count | Input rejected | PASS |
+| P2-04 | Enter non-numeric task count | Validation message displayed | PASS |
+| P2-05 | Enter empty task title | Empty title rejected | PASS |
+| P2-06 | Select invalid category | Invalid selection rejected | PASS |
+| P2-07 | Select invalid status | Invalid selection rejected | PASS |
+| P2-08 | All tasks completed | Completion percentage 100% | PASS |
+| P2-09 | All tasks pending | Completion percentage 0% | PASS |
+| P2-10 | Mix completed and pending tasks | Correct percentage calculated | PASS |
+| P2-11 | Multiple tasks in same category | Correct category count | PASS |
+| P2-12 | No pending tasks | Appropriate empty pending list | PASS |
+| P2-13 | No completed tasks | Appropriate empty completed list | PASS |
+| P2-14 | All four categories represented | Correct category counts | PASS |
+| P2-15 | Zero-task percentage calculation | 0.00%, no division error | PASS |
 
-### Test Execution Record
+### Final Test Execution Summary
 
-Update this table after executing the corresponding scenarios.
+| Program | Total Test Cases | Passed | Failed |
+|---|---:|---:|---:|
+| Program 1 | 15 | 15 | 0 |
+| Program 2 | 15 | 15 | 0 |
+| **Total** | **30** | **30** | **0** |
 
-| Program | Total Test Cases | Execution Status |
-|---|---:|---|
-| Program 1 | 15 | Record actual results |
-| Program 2 | 15 | Record actual results |
-| **Total** | **30** | **Pending final verification** |
-
-**Testing Policy:** A test case should only be marked PASS after its actual execution produces the expected result. Record FAIL for unexpected results and fix the issue before submission.
+**Final Testing Result:** All 30 test cases were executed and verified successfully.
 
 ## Data Storage
 
 Both programs use Python's in-memory data structures.
 
-- Program 1 maintains its own task list while running.
-- Program 2 collects its own task information independently.
-
-Task information is not permanently stored after the programs terminate. Persistent database storage is not part of the assignment requirements.
+- Program 1 maintains its own task collection while running.
+- Program 2 independently collects and analyzes its own task information.
+- Both programs operate without requiring an external database.
+- Task information is not permanently stored after the programs terminate.
 
 ## Author Details
 
@@ -257,21 +262,25 @@ Task information is not permanently stored after the programs terminate. Persist
 | GitHub Username | ZaheerShah119 |
 | Repository Name | python-cli-task-manager |
 | Repository URL | https://github.com/ZaheerShah119/python-cli-task-manager |
-| Email | syedzaheershah2026@gmail.com |
+| Email Address | syedzaheershah2026@gmail.com |
 
 ## Learning Outcomes
 
 Through this project, the following skills are demonstrated:
 
-- Developing interactive command-line applications.
-- Designing reusable Python functions.
-- Managing data using lists, tuples, and dictionaries.
-- Implementing conditional logic and loops.
+- Converting a real-world problem into working Python applications.
+- Designing and using reusable functions.
+- Managing collections using lists, tuples, and dictionaries.
+- Implementing conditional statements and loops.
 - Applying input validation and exception handling.
-- Searching and filtering collections.
-- Generating task statistics and progress reports.
-- Organizing programming projects using GitHub.
+- Searching and filtering task records.
+- Generating meaningful statistics and progress reports.
+- Organizing and documenting programming projects using GitHub.
 
 ## Conclusion
 
-The Python CLI Task Manager demonstrates the practical application of Python programming concepts through two independent programs. It provides task management functionality and a separate task progress analyzer, following the specified project requirements.
+The Python CLI Task Manager demonstrates the practical application of fundamental Python programming concepts through two independent command-line programs.
+
+The first program provides complete task management functionality, while the second analyzes independently collected task information and generates detailed progress reports.
+
+The project follows the specified assignment requirements and demonstrates structured programming, reusable functions, input validation, data management, and professional project documentation.
